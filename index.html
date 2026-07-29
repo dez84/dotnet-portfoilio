@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desmoine Smith — .NET / Web Developer</title>
+<style>
+  :root{
+    --bg: #0d1016;
+    --bg-raised: #12161f;
+    --line: #262c38;
+    --ink: #e7e9ee;
+    --ink-dim: #8b93a3;
+    --legacy: #e8a33d;   /* legacy .NET / WebForms */
+    --modern: #7c6cf0;   /* modern .NET / Blazor */
+    --ok: #4fb477;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+    line-height:1.55;
+  }
+  .mono{ font-family:'IBM Plex Mono','SFMono-Regular',Consolas,monospace; }
+  a{ color:inherit; }
+  .wrap{ max-width: 900px; margin:0 auto; padding: 0 24px; }
+
+  /* ---------- header / title block ---------- */
+  .titleblock{
+    border-bottom:1px solid var(--line);
+    padding: 14px 24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-size:11px; letter-spacing:.06em; color:var(--ink-dim);
+  }
+  .titleblock span b{ color: var(--ink); font-weight:600; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding: 72px 0 56px; }
+  .eyebrow{
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color: var(--ink-dim); margin-bottom:18px;
+  }
+  .eyebrow em{ color: var(--legacy); font-style:normal; }
+  .eyebrow .sep{ color: var(--line); margin: 0 8px; }
+  .eyebrow em.mod{ color: var(--modern); }
+
+  h1.thesis{
+    font-size: clamp(28px, 4.4vw, 42px);
+    font-weight: 600;
+    line-height: 1.18;
+    max-width: 15ch;
+    margin-bottom: 22px;
+  }
+  h1.thesis .accent{ color: var(--modern); }
+
+  .lede{ max-width: 62ch; color: var(--ink-dim); font-size: 16px; margin-bottom: 28px; }
+
+  .cta-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:52px; }
+  .cta{
+    display:inline-flex; align-items:center; gap:6px;
+    padding: 9px 16px; border:1px solid var(--line); border-radius:3px;
+    font-size:13px; text-decoration:none; color:var(--ink);
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .cta:hover{ border-color:var(--modern); background: rgba(124,108,240,.08); }
+
+  /* ---------- signature: split terminal ---------- */
+  .split{
+    border:1px solid var(--line);
+    border-radius: 4px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width:640px){ .split{ grid-template-columns: 1fr; } }
+  .pane{ padding: 18px 20px; font-size:12.5px; }
+  .pane.legacy{ background: rgba(232,163,61,.045); border-right:1px solid var(--line); }
+  .pane.modern{ background: rgba(124,108,240,.05); }
+  @media (max-width:640px){ .pane.legacy{ border-right:none; border-bottom:1px solid var(--line);} }
+  .pane-label{
+    display:flex; align-items:center; gap:8px;
+    font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+    margin-bottom:12px; color: var(--ink-dim);
+  }
+  .dot{ width:7px; height:7px; border-radius:50%; }
+  .pane.legacy .dot{ background: var(--legacy); }
+  .pane.modern .dot{ background: var(--modern); }
+  .pane code{ display:block; white-space:pre; color: var(--ink); opacity:.92; }
+  .pane .comment{ color: var(--ink-dim); }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 56px 0; border-top:1px solid var(--line); }
+  .sec-label{
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color: var(--modern); margin-bottom:18px;
+  }
+  h2{ font-size:22px; font-weight:600; margin-bottom:16px; }
+  p.body-text{ color: var(--ink-dim); max-width: 68ch; }
+
+  /* ---------- projects ---------- */
+  .project{
+    border:1px solid var(--line); border-radius:4px;
+    padding: 24px; margin-bottom:18px;
+  }
+  .project-tag{
+    font-size:10.5px; letter-spacing:.1em; color: var(--ink-dim);
+    margin-bottom:10px; display:flex; gap:10px; align-items:center;
+  }
+  .project-tag .code{ color: var(--modern); }
+  .status{
+    font-size:10px; letter-spacing:.08em; padding: 2px 8px; border-radius:20px;
+    border:1px solid var(--line); color: var(--ink-dim);
+  }
+  .status.live{ color: var(--ok); border-color: rgba(79,180,119,.4); }
+  .status.build{ color: var(--legacy); border-color: rgba(232,163,61,.4); }
+  .project h3{ font-size:18px; margin-bottom:8px; }
+  .project p{ color: var(--ink-dim); font-size:14.5px; margin-bottom:14px; max-width:64ch; }
+  .stack-line{ font-size:12.5px; color: var(--ink-dim); margin-bottom:14px; }
+  .stack-line b{ color: var(--ink); font-weight:500; }
+  .project-links a{
+    font-size:13px; text-decoration:none; color: var(--modern); margin-right:16px;
+  }
+  .project-links a:hover{ text-decoration:underline; }
+
+  .case-study{ border-left:2px solid var(--legacy); padding-left:16px; margin-bottom:24px; }
+  .case-study .project-tag .code{ color: var(--legacy); }
+
+  /* ---------- skills ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr));
+    gap: 28px;
+  }
+  .skill-group h4{
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color: var(--ink-dim); margin-bottom:10px;
+  }
+  .skill-group ul{ list-style:none; font-size:14px; }
+  .skill-group li{ padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .skill-group li:last-child{ border-bottom:none; }
+
+  /* ---------- experience ---------- */
+  .exp-row{
+    display:grid; grid-template-columns: 130px 1fr; gap:18px;
+    padding: 16px 0; border-bottom:1px solid var(--line);
+  }
+  .exp-row:last-child{ border-bottom:none; }
+  .exp-date{ font-size:12px; color: var(--ink-dim); }
+  .exp-role{ font-size:15px; font-weight:600; margin-bottom:4px; }
+  .exp-desc{ font-size:14px; color: var(--ink-dim); }
+  .exp-flag{
+    display:inline-block; font-size:10px; letter-spacing:.06em;
+    color: var(--modern); border:1px solid rgba(124,108,240,.35);
+    padding:1px 7px; border-radius:20px; margin-left:8px; vertical-align:middle;
+  }
+
+  footer{ padding: 48px 0 60px; text-align:center; }
+  .end-sheet{ font-size:11px; color: var(--ink-dim); margin-bottom:20px; letter-spacing:.08em; }
+  .footer-links a{ margin: 0 10px; font-size:13px; text-decoration:none; color: var(--ink-dim); }
+  .footer-links a:hover{ color: var(--modern); }
+  .footer-meta{ margin-top:20px; font-size:11px; color: var(--ink-dim); letter-spacing:.06em; }
+</style>
+</head>
+<body>
+
+  <div class="titleblock mono">
+    <span>BUILT BY: <b>D. SMITH</b></span>
+    <span>SHEET: <b>01 / 01</b></span>
+    <span>STACK: <b>.NET 4.5 → 8</b></span>
+    <span>REV: <b>—</b></span>
+  </div>
+
+  <div class="wrap">
+    <section class="hero" style="border-top:none;">
+      <div class="eyebrow mono">.NET Developer <span class="sep">·</span> <em>Legacy</em> <span class="sep">+</span> <em class="mod">Modern</em></div>
+      <h1 class="thesis">Most teams have someone who knows the old code, or someone who knows the new code. <span class="accent">I've kept both running at once.</span></h1>
+      <p class="lede">
+        Desmoine Smith — 3.5 years building and maintaining internal .NET applications for a DoD contract,
+        carried alongside a full-time data analyst role. WebForms on .NET 4.5 in the morning, Blazor on .NET 8
+        in the afternoon, same environment. Active Secret Clearance.
+      </p>
+      <div class="cta-row">
+        <a class="cta mono" href="#projects">View Projects ↓</a>
+        <a class="cta mono" href="https://github.com/dez84" target="_blank">GitHub ↗</a>
+        <a class="cta mono" href="mailto:dsmith2284@gmail.com">Email Me</a>
+      </div>
+
+      <div class="split mono">
+        <div class="pane legacy">
+          <div class="pane-label"><span class="dot"></span> LEGACY — .NET 4.5 · WebForms</div>
+          <code><span class="comment">// Real Property app — edit handler</span>
+protected void btnSave_Click(
+    object sender, EventArgs e)
+{
+    if (!Page.IsValid) return;
+    using (var cmd = new SqlCommand(
+        "usp_UpdateAsset", conn))
+    {
+        cmd.CommandType =
+            CommandType.StoredProcedure;
+        cmd.Parameters.AddWithValue(
+            "@AssetId", hdnId.Value);
+        cmd.ExecuteNonQuery();
+    }
+    gvAssets.DataBind();
+}</code>
+        </div>
+        <div class="pane modern">
+          <div class="pane-label"><span class="dot"></span> MODERN — .NET 8 · Blazor</div>
+          <code><span class="comment">// Task tracker — edit handler</span>
+private async Task SaveTask()
+{
+    if (!editContext.Validate())
+        return;
+
+    await TaskService
+        .UpdateAsync(currentTask);
+
+    tasks = await TaskService
+        .GetAllAsync();
+    StateHasChanged();
+}</code>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-label mono">// About</div>
+      <h2>Two codebases, one contract, no gap in between.</h2>
+      <p class="body-text">
+        My last role was Web Content Manager / Web Developer on a DoD Army contract — 3.5 years,
+        running concurrently with a Senior Data Analyst position on the same contract. That overlap forced
+        a habit most developers don't build: keeping a legacy WebForms application alive and correct while
+        also shipping new features in Blazor and Razor Pages, in the same week, sometimes the same day.
+      </p>
+      <br>
+      <p class="body-text">
+        I built an internal task-tracking application from scratch — full CRUD, form validation, data
+        persistence — that replaced an ad hoc process and fed directly into monthly reporting. I also spent
+        time across three other internal applications (Real Property, Cost Fund, Inventory) doing QA and
+        writing the SQL stored procedures those apps ran on. None of that code is mine to publish — it's
+        DoD contract property — so the two projects below are public rebuilds of the same patterns and
+        problems, built to be looked at, cloned, and run.
+      </p>
+    </section>
+
+    <section id="projects">
+      <div class="sec-label mono">// Public Demo Projects</div>
+
+      <div class="project">
+        <div class="project-tag mono">
+          <span class="code">BUILD-001</span> · TASK &amp; REPORTING TRACKER
+          <span class="status build">IN PROGRESS</span>
+        </div>
+        <h3>Daily Task Tracker (Blazor WebAssembly)</h3>
+        <p>
+          A public rebuild of the internal tool built at ByteForza — a structured way for staff to log daily
+          tasks that rolls up into monthly reporting, instead of scattered emails and spreadsheets. Full CRUD,
+          form validation, and a reporting view that groups entries by week and person.
+        </p>
+        <div class="stack-line mono"><b>Blazor WebAssembly</b> · .NET 8 · EF Core · SQLite → static-hosted, no backend server required</div>
+        <div class="project-links mono">
+          <a href="#" target="_blank">Live Demo ↗</a>
+          <a href="#" target="_blank">Source ↗</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-tag mono">
+          <span class="code">BUILD-002</span> · LEGACY MODERNIZATION
+          <span class="status build">IN PROGRESS</span>
+        </div>
+        <h3>WebForms → Blazor: Same Feature, Two Eras</h3>
+        <p>
+          The same small asset-inventory CRUD screen, built twice — once the way it would've looked as a
+          .NET 4.5 WebForms page, once as a .NET 8 Blazor component — side by side, with notes on what
+          changed and why. Built to demonstrate the migration thinking directly, not just claim it on a resume.
+        </p>
+        <div class="stack-line mono"><b>.NET 4.5 WebForms</b> (reference build) + <b>.NET 8 Blazor</b> · shared SQLite data layer</div>
+        <div class="project-links mono">
+          <a href="#" target="_blank">Live Demo ↗</a>
+          <a href="#" target="_blank">Source ↗</a>
+        </div>
+      </div>
+
+      <div class="case-study">
+        <div class="project-tag mono"><span class="code">CASE-001</span> · DOD CONTRACT WORK (NOT PUBLISHABLE)</div>
+        <h3 style="font-size:16px; margin-bottom:6px;">QA &amp; Stored Procedures — Real Property, Cost Fund, Inventory</h3>
+        <p style="margin-bottom:0;">
+          Supported the senior developer across three internal applications: manual QA and defect documentation
+          pre-release, plus writing and debugging the SQL stored procedures those apps used for data retrieval
+          and reporting. Contract-owned code, described here rather than linked.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-label mono">// Skills Legend</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>.NET &amp; C#</h4>
+          <ul>
+            <li>.NET 4.5 / 6 / 8</li>
+            <li>C#</li>
+            <li>Blazor (Server &amp; WASM)</li>
+            <li>Razor Pages</li>
+            <li>WebForms</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Application Dev</h4>
+          <ul>
+            <li>CRUD Design</li>
+            <li>Form Validation</li>
+            <li>EF Core / Data Persistence</li>
+            <li>Internal Tooling</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Data &amp; SQL</h4>
+          <ul>
+            <li>SQL Server / T-SQL</li>
+            <li>Stored Procedures</li>
+            <li>Data Retrieval &amp; Reporting Logic</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Web &amp; Content</h4>
+          <ul>
+            <li>CMS Development</li>
+            <li>Section 508 Accessibility</li>
+            <li>SEO / SERP Optimization</li>
+            <li>Information Architecture</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-label mono">// Experience</div>
+
+      <div class="exp-row">
+        <div class="exp-date mono">NOV 2022 —<br>MAR 2026</div>
+        <div>
+          <div class="exp-role">Web Content Manager / Web Developer — ByteForza Inc (Dept. of the Army)
+            <span class="exp-flag mono">3.5 YRS, CONCURRENT</span>
+          </div>
+          <div class="exp-desc">Built and maintained internal .NET applications spanning WebForms through Blazor, while carrying a full-time Senior Data Analyst role in parallel.</div>
+        </div>
+      </div>
+
+      <div class="exp-row">
+        <div class="exp-date mono">DEC 2021 —<br>NOV 2022</div>
+        <div>
+          <div class="exp-role">Systems Integration &amp; Data Support Engineer — Apex Systems (REI)</div>
+          <div class="exp-desc">Root-cause diagnosis across cross-platform systems; Bash automation for recurring data validation.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="end-sheet mono">// End of Sheet</div>
+      <p class="body-text" style="margin: 0 auto 8px; text-align:center;">Open to remote .NET / full-stack development roles.</p>
+      <div class="footer-links mono">
+        <a href="https://github.com/dez84" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/desmoine-smith" target="_blank">LinkedIn</a>
+        <a href="mailto:dsmith2284@gmail.com">dsmith2284@gmail.com</a>
+      </div>
+      <div class="footer-meta mono">GRAHAM, WA · ACTIVE SECRET CLEARANCE · REMOTE-OPEN</div>
+    </footer>
+  </div>
+
+</body>
+</html>
