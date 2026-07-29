@@ -236,11 +236,11 @@ private async Task SaveTask()
       </p>
       <br>
       <p class="body-text">
-        I built an internal task-tracking application from scratch that had full CRUD, form validation, and data
-        persistence that replaced an ad hoc process and fed directly into monthly reporting. I also spent
+        I built an internal task-tracking application from scratch — full CRUD, form validation, data
+        persistence — that replaced an ad hoc process and fed directly into monthly reporting. I also spent
         time across three other internal applications (Real Property, Cost Fund, Inventory) doing QA and
-        writing the SQL stored procedures those apps ran on. None of that code is mine to publish because it's
-        DoD contract property. Therfore the two projects below are public rebuilds of the same patterns and
+        writing the SQL stored procedures those apps ran on. None of that code is mine to publish — it's
+        DoD contract property — so the two projects below are public rebuilds of the same patterns and
         problems, built to be looked at, cloned, and run.
       </p>
     </section>
@@ -251,18 +251,18 @@ private async Task SaveTask()
       <div class="project">
         <div class="project-tag mono">
           <span class="code">BUILD-001</span> · TASK &amp; REPORTING TRACKER
-          <span class="status build">IN PROGRESS</span>
+          <span class="status live">LIVE</span>
         </div>
         <h3>Daily Task Tracker (Blazor WebAssembly)</h3>
         <p>
-          A public rebuild of the internal tool built at Department of the Army. A structured way for staff to log daily
-          tasks that rolls up into monthly reporting, instead of scattered emails and spreadsheets. Full CRUD,
-          form validation, and a reporting view that groups entries by week and person.
+          A public rebuild of the internal tool built at ByteForza — a structured way to log daily tasks that
+          rolls up into ongoing reporting, instead of scattered emails and spreadsheets. Full CRUD with
+          add/complete/delete and due dates, persisted in the browser.
         </p>
-        <div class="stack-line mono"><b>Blazor WebAssembly</b> · .NET 8 · EF Core · SQLite → static-hosted, no backend server required</div>
+        <div class="stack-line mono"><b>Blazor WebAssembly</b> · .NET 8 · browser localStorage persistence — static-hosted, no backend server required</div>
         <div class="project-links mono">
-          <a href="#" target="_blank">Live Demo ↗</a>
-          <a href="#" target="_blank">Source ↗</a>
+          <a href="https://dez84.github.io/task-tracker-demo/" target="_blank">Live Demo ↗</a>
+          <a href="https://github.com/dez84/task-tracker-demo" target="_blank">Source ↗</a>
         </div>
       </div>
 
@@ -281,6 +281,24 @@ private async Task SaveTask()
         <div class="project-links mono">
           <a href="#" target="_blank">Live Demo ↗</a>
           <a href="#" target="_blank">Source ↗</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-tag mono">
+          <span class="code">CASE-002</span> · ACCESSIBILITY &amp; SEO
+          <span class="status live">LIVE</span>
+        </div>
+        <h3>Web Accessibility &amp; SEO Compliance Auditor</h3>
+        <p>
+          A tool that audits any public URL or raw HTML against WCAG 2.1/2.2 rules and core SEO parameters, then
+          scores it with a weighted severity model (broken screen-reader nav and missing form labels cost more
+          than a vague link label) and exports a prioritized remediation log. Grew directly out of the Section 508
+          compliance and SEO work on DoD Army webpages.
+        </p>
+        <div class="stack-line mono"><b>Python</b> · BeautifulSoup · Streamlit · Pandas</div>
+        <div class="project-links mono">
+          <a href="https://github.com/dez84/web-accessibility-seo-audit" target="_blank">Source ↗</a>
         </div>
       </div>
 
